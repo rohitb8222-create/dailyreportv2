@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report - Sumeet Elko</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { --primary: #1e3a8a; --bg-light: #f8fafc; }
+        body { font-family: 'Arial', sans-serif; background-color: #475569; padding: 20px; }
+        
+        .report-page { 
+            background: white; 
+            width: 185mm; 
+            margin: auto; 
+            padding: 12mm; 
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            color: #1e293b;
+        }
+
+        .header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-bottom: 15px; }
+        .header h1 { margin: 0; color: var(--primary); font-size: 22px; }
+
+        .section-head { 
+            background: #e0f2fe; 
+            color: var(--primary); 
+            padding: 6px 12px; 
+            font-weight: bold; 
+            margin-top: 15px; 
+            border-left: 5px solid var(--primary);
+            font-size: 14px;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        td { border: 1px solid #cbd5e1; padding: 8px; font-size: 13px; vertical-align: middle; }
+        
+        input[type="text"], input[type="number"], textarea { 
+            width: 100%; border: 1px solid #ddd; padding: 6px; box-sizing: border-box; font-size: 13px;
+        }
+
+        .checklist-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; 
+        }
+        .check-box { font-size: 12px; display: flex; align-items: center; padding: 3px; }
+        .check-box input { margin-right: 8px; transform: scale(1.1); }
+
+        /* Waste Tonnage Grid */
+        .waste-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; 
+        }
+        .waste-item { border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; }
+
+        .footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .sign-area { text-align: center; border-top: 1px solid #334155; width: 180px; padding-top: 5px; font-weight: bold; font-size: 14px; }
+
+        .no-print-area { text-align: center; margin-bottom: 20px; }
+        .dl-btn { background: #0ea5e9; color: white; padding: 12px 30px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .dl-btn:hover { background: #0284c7; }
+    </style>
+</head>
+<body>
+
+<div class="no-print-area">
+    <button class="dl-btn" onclick="downloadSmartPDF()">📥 Download Proper PDF Report</button>
+</div>
+
+<div class="report-page" id="reportContent">
+    <div class="header">
+        <h1>📊 Sumeet Elko Daily Unit Officer Report</h1>
+    </div>
+
+    <table>
+        <tr>
+            <td width="50%"><b>📅 Date:</b> <span id="autoDate"></span></td>
+            <td><b>📍 Ward:</b> <input type="text" id="wardName" placeholder="वार्डचे नाव टाका"></td>
+        </tr>
+    </table>
+
+    <div class="section-head">👨‍💼 Attendance & Vehicle Status</div>
+    <table>
+        <tr>
+            <td>Supervisors: <input type="text" placeholder="P/T"></td>
+            <td>Staff Present: <input type="number"></td>
+            <td>Staff Absent: <input type="number"></td>
+        </tr>
+        <tr>
+            <td>Total Vehicles: <input type="number"></td>
+            <td>Working: <input type="number"></td>
+            <td>Breakdown: <input type="number"></td>
+        </tr>
+    </table>
+
+    <div class="section-head">🔧 Breakdown Details</div>
+    <table>
+        <tr>
+            <td>1️⃣ <input type="text" placeholder="Vehicle No | Issue"></td>
+            <td>2️⃣ <input type="text" placeholder="Vehicle No | Issue"></td>
+        </tr>
+    </table>
+
+    <div class="section-head">🧹 Cleaning Checklist (Tick Marks)</div>
+    <div class="checklist-grid">
+        <div class="check-box"><input type="checkbox"> Manual Sweeping Done</div>
+        <div class="check-box"><input type="checkbox"> Sweeping Photos (S/M/E)</div>
+        <div class="check-box"><input type="checkbox"> GVP Cleaning Done</div>
+        <div class="check-box"><input type="checkbox"> Market Clearance Done</div>
+        <div class="check-box"><input type="checkbox"> River / Canal Cleaning</div>
+        <div class="check-box"><input type="checkbox"> PCT Collection Done</div>
+        <div class="check-box"><input type="checkbox"> BOV Collection Done</div>
+        <div class="check-box"><input type="checkbox"> BWG Collection Done</div>
+        <div class="check-box"><input type="checkbox"> DHW Collection Done</div>
+        <div class="check-box"><input type="checkbox"> CSS Collection Done</div>
+        <div class="check-box"><input type="checkbox"> Chicken Waste Collection</div>
+        <div class="check-box"><input type="checkbox"> Horticulture Waste Done</div>
+        <div class="check-box"><input type="checkbox"> Public Awareness Photos</div>
+    </div>
+
+    <div class="section-head">📊 Waste Tonnage</div>
+    <div class="waste-grid">
+        <div class="waste-item"><label>Dry Waste (Ton):</label> <input type="text" placeholder="___ Ton"></div>
+        <div class="waste-item"><label>Wet Waste (Ton):</label> <input type="text" placeholder="___ Ton"></div>
+        <div class="waste-item"><label>Mixed Waste (Ton):</label> <input type="text" placeholder="___ Ton"></div>
+        <div class="waste-item"><label>Horticulture (Ton):</label> <input type="text" placeholder="___ Ton"></div>
+    </div>
+
+    <div class="section-head">⚠ Issues & Action Taken</div>
+    <textarea rows="2" placeholder="येथे माहिती लिहा..."></textarea>
+
+    <div class="footer">
+        <div style="width: 55%;">
+            <b>Unit Officer Name:</b><br>
+            <input type="text" id="officerName" placeholder="तुमचे नाव" oninput="document.getElementById('sigName').innerText = this.value">
+        </div>
+        <div class="sign-area">
+            Verified By:<br>
+            <span id="sigName">_________________</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // आजची तारीख
+    const d = new Date();
+    const todayStr = d.getDate() + '-' + (d.getMonth() + 1) + '-' + d.getFullYear();
+    document.getElementById('autoDate').innerText = todayStr;
+
+    function downloadSmartPDF() {
+        const element = document.getElementById('reportContent');
+        const officer = document.getElementById('officerName').value || "Officer";
+        const ward = document.getElementById('wardName').value || "Ward";
+
+        // १. सर्व Input चे रुपांतर Text मध्ये करा जेणेकरून PDF मध्ये व्यवस्थित दिसेल
+        const inputs = element.querySelectorAll('input[type="text"], input[type="number"], textarea');
+        const tempSpans = [];
+
+        inputs.forEach(input => {
+            const span = document.createElement('span');
+            span.style.fontWeight = 'bold';
+            span.style.color = '#000';
+            span.innerText = input.value;
+            input.style.display = 'none';
+            input.parentNode.insertBefore(span, input.nextSibling);
+            tempSpans.push({span, input});
+        });
+
+        // २. PDF Settings
+        const opt = {
+            margin: 10,
+            filename: `Report_${officer}_${ward}_${todayStr}.pdf`,
+            image: { type: 'jpeg', quality: 1 },
+            html2canvas: { scale: 3, useCORS: true, letterRendering: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        // ३. PDF जनरेट करा आणि नंतर पुन्हा Input दाखवा
+        html2pdf().set(opt).from(element).save().then(() => {
+            tempSpans.forEach(item => {
+                item.span.remove();
+                item.input.style.display = 'block';
+            });
+        });
+    }
+</script>
+
+</body>
+</html>
